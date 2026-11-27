@@ -15,6 +15,7 @@ if str(SRC_DIR) not in sys.path:
 from act2_utils import (
     validate_departments,
     decompose_fund_gap,
+    cluster_bootstrap_median_diff,
     cluster_bootstrap_median_diff_by_group,
     cluster_bootstrap_fund_gap,
     cluster_bootstrap_spend_share,
@@ -219,6 +220,78 @@ def test_cluster_bootstrap_spend_share_and_fund_gap():
     assert np.all(np.abs(diff_boot) < 1e-6)
 
 
+def test_edge_cases_and_invalid_scheme():
+    """
+    Test 8: Kiểm tra ValueError khi scheme không hợp lệ, xử lý NaN trong cluster_col,
+    và dữ liệu rỗng cho cluster_bootstrap_spend_share / cluster_bootstrap_fund_gap.
+    """
+    # (a) classify_sector raises ValueError on unknown scheme
+    df_scheme = pd.DataFrame({'department': ['Utilities']})
+    raised = False
+    try:
+        classify_sector(df_scheme, scheme='invalid_scheme')
+    except ValueError:
+        raised = True
+    assert raised, "classify_sector phải raise ValueError với scheme không hợp lệ"
+
+    # (b) cluster_bootstrap_median_diff handles NaN in cluster_col without dropping rows
+    # If NaN rows were dropped by groupby, all True rows (amount=100) or False rows (amount=10) would disappear
+    df_nan_cluster = pd.DataFrame({
+        'date': [np.nan, np.nan, '2025-01-02', '2025-01-02'],
+        'is_period_end': [True, False, True, False],
+        'transaction_amount': [100.0, 10.0, 110.0, 20.0],
+    })
+    res_med = cluster_bootstrap_median_diff(
+        df=df_nan_cluster,
+        flag_col='is_period_end',
+        amount_col='transaction_amount',
+        cluster_col='date',
+        B=50,
+        seed=42,
+    )
+    # Observed diff includes NaN-cluster rows: median([100, 110]) - median([10, 20]) = 105 - 15 = 90
+    assert abs(res_med['diff_median'] - 90.0) < 1e-6
+    assert len(res_med['boot_diffs']) == 50
+
+    # Also verify case where all True rows are in the NaN cluster (would return NaN if dropped)
+    df_nan_only_true = pd.DataFrame({
+        'date': [np.nan, np.nan, '2025-01-02', '2025-01-02'],
+        'is_period_end': [True, False, False, False],
+        'transaction_amount': [100.0, 10.0, 20.0, 30.0],
+    })
+    res_nan_only = cluster_bootstrap_median_diff(
+        df=df_nan_only_true,
+        flag_col='is_period_end',
+        amount_col='transaction_amount',
+        cluster_col='date',
+        B=20,
+        seed=42,
+    )
+    assert abs(res_nan_only['diff_median'] - 80.0) < 1e-6
+    assert not np.isnan(res_nan_only['ci_lower'])
+
+    # (c) cluster_bootstrap_spend_share and cluster_bootstrap_fund_gap handle empty DataFrame gracefully
+    df_empty = pd.DataFrame(columns=['vendor_name', 'sector', 'fund_desc', 'transaction_amount'])
+    empty_share = cluster_bootstrap_spend_share(
+        df_empty, 'sector', 'Infrastructure & Operations', 'transaction_amount', 'vendor_name',
+        baseline_sector='Social Welfare & Community', B=50, seed=42
+    )
+    assert np.isnan(empty_share['share'])
+    assert np.isnan(empty_share['ci_lower'])
+    assert np.isnan(empty_share['ci_upper'])
+    assert len(empty_share['boot_shares']) == 0
+
+    empty_gap = cluster_bootstrap_fund_gap(
+        df_empty, 'sector', 'Infrastructure & Operations', 'Social Welfare & Community',
+        cluster_col='vendor_name', B=50, seed=42
+    )
+    for k in ('gap_total', 'gap_general', 'gap_other'):
+        assert np.isnan(empty_gap[k]['estimate'])
+        assert np.isnan(empty_gap[k]['ci_lower'])
+        assert np.isnan(empty_gap[k]['ci_upper'])
+        assert len(empty_gap[k]['boot']) == 0
+
+
 if __name__ == '__main__':
     print("Running test_decompose_fund_gap_identity...")
     test_decompose_fund_gap_identity()
@@ -248,4 +321,8 @@ if __name__ == '__main__':
     test_cluster_bootstrap_spend_share_and_fund_gap()
     print("PASSED: test_cluster_bootstrap_spend_share_and_fund_gap")
 
-    print("\nALL 7 TESTS PASSED SUCCESSFULLY!")
+    print("Running test_edge_cases_and_invalid_scheme...")
+    test_edge_cases_and_invalid_scheme()
+    print("PASSED: test_edge_cases_and_invalid_scheme")
+
+    print("\nALL 8 TESTS PASSED SUCCESSFULLY!")

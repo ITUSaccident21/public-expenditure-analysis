@@ -172,8 +172,13 @@ def cluster_bootstrap_median_diff(
     """
     rng = np.random.default_rng(seed)
 
+    df_work = df
+    if df[cluster_col].isna().any():
+        df_work = df.copy()
+        df_work[cluster_col] = df_work[cluster_col].fillna('__MISSING_CLUSTER__')
+
     cluster_map = {}
-    for cluster_id, group_df in df.groupby(cluster_col):
+    for cluster_id, group_df in df_work.groupby(cluster_col):
         t_vals = group_df[group_df[flag_col]][amount_col].values
         f_vals = group_df[~group_df[flag_col]][amount_col].values
         cluster_map[cluster_id] = (t_vals, f_vals)
@@ -181,8 +186,8 @@ def cluster_bootstrap_median_diff(
     cluster_keys = np.array(list(cluster_map.keys()))
     n_clusters = len(cluster_keys)
 
-    obs_t = df[df[flag_col]][amount_col].values
-    obs_f = df[~df[flag_col]][amount_col].values
+    obs_t = df_work[df_work[flag_col]][amount_col].values
+    obs_f = df_work[~df_work[flag_col]][amount_col].values
     if len(obs_t) == 0 or len(obs_f) == 0:
         return {'diff_median': np.nan, 'ci_lower': np.nan, 'ci_upper': np.nan, 'boot_diffs': np.array([])}
     obs_diff = float(np.nanmedian(obs_t) - np.nanmedian(obs_f))
@@ -318,6 +323,14 @@ def cluster_bootstrap_spend_share(
     if valid_df[cluster_col].isna().any():
         valid_df[cluster_col] = valid_df[cluster_col].fillna('__MISSING_CLUSTER__')
     grouped = valid_df.groupby([cluster_col, sector_col])[amount_col].sum().unstack(fill_value=0.0)
+    n_clusters = len(grouped)
+    if n_clusters == 0:
+        return {
+            'share': np.nan,
+            'ci_lower': np.nan,
+            'ci_upper': np.nan,
+            'boot_shares': np.array([], dtype=float),
+        }
 
     for s in included_sectors:
         if s not in grouped.columns:
@@ -325,7 +338,6 @@ def cluster_bootstrap_spend_share(
 
     target_arr = grouped[target_sector].values
     total_arr = grouped[included_sectors].values.sum(axis=1)
-    n_clusters = len(grouped)
 
     tot_target = float(target_arr.sum())
     tot_total = float(total_arr.sum())
@@ -420,6 +432,20 @@ def cluster_bootstrap_fund_gap(
         .unstack(level=[1, 2], fill_value=0.0)
     )
     n_vendors = len(vendor_stats)
+    if n_vendors == 0:
+        def _empty_gap() -> Dict[str, Any]:
+            return {
+                'estimate': np.nan,
+                'ci_lower': np.nan,
+                'ci_upper': np.nan,
+                'boot': np.array([], dtype=float),
+            }
+
+        return {
+            'gap_total': _empty_gap(),
+            'gap_general': _empty_gap(),
+            'gap_other': _empty_gap(),
+        }
 
     def get_col(sec: str, is_g: bool) -> np.ndarray:
         if (sec, is_g) in vendor_stats.columns:

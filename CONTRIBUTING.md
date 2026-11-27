@@ -19,11 +19,11 @@ Chào mừng các thành viên nhóm! Tài liệu này quy định chuẩn mực
 Để đảm bảo mọi thành viên đều nắm vững các khâu từ dữ liệu thô đến mô hình hóa:
 
 ### 2.1. Phân bổ 6 Câu hỏi Phân tích (2 câu/thành viên)
-| Thành viên | Câu hỏi đảm nhiệm (Owner) | Tiêu chí chiều sâu | Phạm vi kỹ thuật & Mô hình |
-| :--- | :--- | :--- | :--- |
-| **TV1** *(Lead / Data Eng)* | **Q1:** Mức độ tập trung nhà thầu (Vendor Concentration & HHI)<br>**Q6:** Bài toán Machine Learning phân loại chi tiêu | **D1, D3**<br>*(ML Core)* | • Merge tập dữ liệu phân loại tổ chức, tính HHI index.<br>• Xây dựng Pipeline `scikit-learn` hoàn chỉnh, Temporal Split, ngừa Data Leakage. |
-| **TV2** *(Stats & Temporal)* | **Q2:** Chu kỳ tài khóa & Dồn chi tiêu cuối kỳ<br>**Q5:** Đánh giá tính vững khi loại bỏ Outlier hạ tầng | **D2, D4**<br>**D4, D6** | • Resampling, Rolling window, Pivot/Melt.<br>• Kiểm soát biến nhiễu quy mô ngân sách.<br>• Phân tích đa ngưỡng Outlier (Robustness check). |
-| **TV3** *(EDA & Diagnostic)* | **Q3:** Phân tích giao dịch âm (Credit Memos)<br>**Q4:** So sánh chi phí vận hành & Kiểm định Bootstrap CI | **D3, D6**<br>**D2, D5** + *(ML Interp)* | • Tính tỷ lệ hoàn trả, kiểm định độ nhạy ngưỡng giao dịch.<br>• Ước lượng 95% Bootstrap Confidence Intervals.<br>• Đóng góp phần Error Analysis & Permutation Importance vào Q6. |
+| Thành viên | MSSV | Câu hỏi đảm nhiệm (Owner) | Tiêu chí chiều sâu | Phạm vi kỹ thuật & Notebook |
+| :--- | :---: | :--- | :---: | :--- |
+| **Nguyễn Minh Hiếu Nhân** | `24120399` | **Q1:** Mức độ tập trung nhà thầu (Pareto 80/20, HHI, Bootstrap CI, CLES)<br>**Q2:** Độ vững thứ hạng phòng ban (Trimmed Sum, Median & kiểm soát cỡ mẫu) | **D3, D5, D6**<br>**D4, D6** | • `notebooks/02_analysis_1.ipynb`<br>• Phân tích Pareto, chỉ số HHI, Mann-Whitney U, Bootstrap CI, CLES.<br>• Kiểm định độ vững thứ hạng (cắt Top `1%`, trung vị, lọc `n >= 100`) & Bump Chart. |
+| **Dương Phan Minh Trí** | `24120470` | **Q3:** Nhịp điệu giải ngân `5` ngày cuối tháng & kiểm soát phòng ban<br>**Q4:** Cơ cấu Hạ tầng vs An sinh qua lăng kính `General Fund` và `Other Funds` | **D2–D6**<br>**D3–D6** | • `notebooks/02_analysis_2.ipynb`, `src/act2_utils.py`, `tests/test_act2_utils.py`<br>• Kiểm định đa kịch bản độ vững, Bootstrap CI phân tầng theo `13` phòng ban.<br>• Phân rã nguồn quỹ, kiểm định nhạy cảm `2` khối / `3` khối & hoán đổi `Parks`. |
+| **Trương Huệ Trí** | `24120472` | **EDA:** Thu thập & khám phá toàn sổ cái<br>**Q5:** Kiểm toán `484` dòng khuyết phòng ban (`Unassigned`)<br>**Q6:** Bài toán ML dự đoán hóa đơn giá trị lớn (`>= $10,000`) | **EDA**<br>**D2, D3, D5**<br>**ML** | • `notebooks/01_collection_exploration.ipynb`, `02_analysis_3.ipynb`, `03_ml_question.ipynb`<br>• Kiểm toán cơ chế thiếu đồng thời `7` cột ERP & định lượng sai lệch `dropna()`.<br>• Pipeline `scikit-learn`, `Temporal Split` (`cutoff 2025-10-05`), `TimeSeriesSplit` CV, `Macro F1` / `F1` lớp `1`, Error Analysis & Permutation Importance. |
 
 ### 2.2. Ma trận Trách nhiệm theo 5 Pha Dự án
 | Pha thực hiện | TV1 | TV2 | TV3 |

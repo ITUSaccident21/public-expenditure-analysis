@@ -26,13 +26,13 @@ Chào mừng các thành viên nhóm! Tài liệu này quy định chuẩn mực
 | **Trương Huệ Trí** | `24120472` | **EDA:** Thu thập & khám phá toàn sổ cái<br>**Q5:** Kiểm toán `484` dòng khuyết phòng ban (`Unassigned`)<br>**Q6:** Bài toán ML dự đoán hóa đơn giá trị lớn (`>= $10,000`) | **EDA**<br>**D2, D3, D5**<br>**ML** | • `notebooks/01_collection_exploration.ipynb`, `02_analysis_3.ipynb`, `03_ml_question.ipynb`<br>• Kiểm toán cơ chế thiếu đồng thời `7` cột ERP & định lượng sai lệch `dropna()`.<br>• Pipeline `scikit-learn`, `Temporal Split` (`cutoff 2025-10-05`), `TimeSeriesSplit` CV, `Macro F1` / `F1` lớp `1`, Error Analysis & Permutation Importance. |
 
 ### 2.2. Ma trận Trách nhiệm theo 5 Pha Dự án
-| Pha thực hiện | TV1 | TV2 | TV3 |
+| Pha thực hiện | TV1 (Nguyễn Minh Hiếu Nhân) | TV2 (Dương Phan Minh Trí) | TV3 (Trương Huệ Trí) |
 | :--- | :--- | :--- | :--- |
-| **Pha 1: Data Collection** | Khảo sát dữ liệu, tải dữ liệu thô `Accounts_Payable_Current.csv` vào `data/raw/`, khởi tạo repo. | Soạn thảo tài liệu nguồn gốc dữ liệu, kiểm tra License CC0 1.0 và các thiên lệch dữ liệu hành chính. | Thiết lập môi trường `environment.yml` và cấu hình Git LFS / `.gitignore` chuẩn. |
-| **Pha 2: Data Exploration & Cleaning** | Khảo sát phân phối thuộc tính định lượng (`transaction_amount`), phát hiện giá trị cực trị/âm. | Khảo sát chuỗi thời gian (`transaction_date`), chuẩn hóa định dạng ngày, phát hiện năm sai lệch. | Khảo sát biến phân loại (`department`, `vendor_name`) và phân tích hiện tượng thiếu dữ liệu đồng loạt. |
-| **Pha 3: Question Formulation** | Đề xuất khung Q1 (D1+D3) và bài toán ML Q6 (Phân loại danh mục chi tiêu). | Đề xuất khung Q2 (D2+D4) và Q5 (D4+D6). | Đề xuất khung Q3 (D3+D6) và Q4 (D2+D5). |
-| **Pha 4: Core Analysis & Modeling** | Code Q1 và dựng khung Pipeline Scikit-learn, huấn luyện Baseline & 2 Models cho Q6. | Code Q2 & Q5, viết hàm resample chuỗi thời gian và kiểm định tính vững. | Code Q3 & Q4, viết module Bootstrap CI trong `src/metrics.py`, hoàn thiện Error Analysis cho Q6. |
-| **Pha 5: Synthesis & Defense Prep** | Tổng hợp Notebook chung, kiểm tra Reproducibility trên môi trường sạch (Clean run). | Thiết kế Slide thuyết trình (Data Storytelling, 15 phút bảo vệ). | Chủ trì biên soạn bộ câu hỏi Mock Q&A và tổ chức buổi phản biện nội bộ trước khi nộp. |
+| **Pha 1: Data Collection** | Khảo sát dữ liệu, phối hợp kiểm tra nguồn gốc dữ liệu mở TP Boulder và khởi tạo cấu trúc phân tích Hồi 1. | Soạn thảo tài liệu nguồn gốc dữ liệu, thiết lập `environment.yml`, `.gitignore` và kiểm tra License CC0 1.0. | Tải dữ liệu thô `Accounts_Payable_Current.csv` vào `data/raw/`, kiểm tra cấu trúc cột và viết phần Data Collection. |
+| **Pha 2: Data Exploration & Cleaning** | Khảo sát phân phối thuộc tính định lượng (`transaction_amount`), tập trung nhà thầu và giá trị cực trị. | Khảo sát chuỗi thời gian (`transaction_date`), phát hiện năm sai lệch/không trọn vẹn và thống nhất phạm vi năm `2025`. | Thực hiện EDA toàn diện (`01_collection_exploration.ipynb`), phân tích trùng lặp line-item và hiện tượng khuyết đồng loạt `7` cột ERP. |
+| **Pha 3: Question Formulation** | Đề xuất khung **Q1** (`D3, D5, D6`: tập trung nhà thầu) và **Q2** (`D4, D6`: độ vững thứ hạng phòng ban). | Đề xuất khung **Q3** (`D2–D6`: nhịp giải ngân cuối tháng) và **Q4** (`D3–D6`: Hạ tầng vs An sinh qua nguồn quỹ). | Đề xuất khung **Q5** (`D2, D3, D5`: kiểm toán `484` dòng `Unassigned`) và **Q6** (`ML`: dự báo dòng giao dịch `>= $10,000`). |
+| **Pha 4: Core Analysis & Modeling** | Triển khai `02_analysis_1.ipynb` (Pareto, HHI toàn cục & phân tầng, Cluster Bootstrap CI, CLES, Trimmed Sum, Bump Chart). | Triển khai `02_analysis_2.ipynb`, tách module `src/act2_utils.py` và viết `8` unit tests trong `tests/test_act2_utils.py`. | Triển khai `02_analysis_3.ipynb` (Q5) và `03_ml_question.ipynb` (Pipeline ML, Strict Temporal Split, Date-based `TimeSeriesSplit`, Error Analysis). |
+| **Pha 5: Synthesis & Defense Prep** | Rà soát nhất quán số liệu Q1–Q2, phối hợp tổng hợp báo cáo và kiểm tra tái lập (Clean run). | Hoàn thiện `README.md`, `slides.pdf`, kiểm tra tái lập toàn bộ notebook và unit tests trên môi trường sạch. | Rà soát nhất quán EDA–Q5–Q6, phối hợp tổng duyệt slide thuyết trình và Mock Q&A nội bộ trước khi nộp. |
 
 ---
 
@@ -53,8 +53,8 @@ pip install nbstripout
 nbstripout --install
 
 # 4. Commit theo đúng quy chuẩn Conventional Commits
-git add notebooks/02_analysis.ipynb src/metrics.py
-git commit -m "feat(q1): compute HHI index and vendor concentration curves (D1, D3)"
+git add notebooks/02_analysis_1.ipynb
+git commit -m "feat(q1): compute HHI index and vendor concentration curves (D3, D5)"
 
 # 5. Cập nhật nhánh main mới nhất và kiểm tra conflict
 git fetch origin && git merge origin/main
@@ -95,14 +95,13 @@ git push -u origin feat/q1-vendor-concentration
 ## 5. Quy Chuẩn Kỹ Thuật (Data Science Code & Data Hygiene)
 
 1. **Quản lý dữ liệu:**
-   - Thư mục `data/raw/` và `data/processed/` **tuyệt đối không commit lên Git** nếu dung lượng lớn (đưa vào `.gitignore`).
-   - Cung cấp link tải dữ liệu chính thức từ City of Boulder Open Data Portal trong README.
+   - Tập dữ liệu thô `data/raw/Accounts_Payable_Current.csv` (~6.5 MB, giấy phép CC0 1.0) được đính kèm sẵn để tái lập nhanh 100%, đồng thời cung cấp link tải chính thức từ City of Boulder Open Data Portal trong `README.md`. Không commit các file dữ liệu dung lượng lớn hoặc ảnh/artifact sinh tự động (như `figures/`, `.ipynb_checkpoints/`).
 2. **Module hóa mã nguồn (`src/`):**
-   - Các hàm tính chỉ số HHI, hàm lấy mẫu Bootstrap, hàm vẽ biểu đồ phân phối chuẩn phải được viết vào file `.py` trong thư mục `src/` và import vào notebook để tái sử dụng.
+   - Các hàm dùng chung cho phân tích và ước lượng (phân loại khối chính sách, tính `CLES`, Cluster Bootstrap, phân rã nguồn quỹ) được tách vào `src/act2_utils.py`, đi kèm bộ unit tests trong `tests/test_act2_utils.py` để kiểm chứng và tái sử dụng.
 3. **Quy chuẩn Machine Learning (Q6):**
-   - Bắt buộc thiết lập Dummy Baseline để làm mốc so sánh.
-   - Bắt buộc giải thích lý do chọn metric (Weighted F1-score & Macro F1-score vì danh mục chi tiêu mất cân bằng nghiêm trọng).
-   - Bắt buộc có phân tích lỗi (Error Analysis) và diễn giải thuộc tính (Permutation Importance).
+   - Bắt buộc thiết lập Dummy Baseline (`DummyClassifier`) để làm mốc so sánh.
+   - Bắt buộc giải thích lý do chọn metric (**Macro F1** và **F1 / Recall / Precision lớp 1 (`>= $10,000`)** thay vì chỉ dùng Accuracy vì lớp dòng giao dịch lớn chỉ chiếm `~8.98%`, mất cân bằng lớp mạnh).
+   - Bắt buộc có phân tích lỗi (Error Analysis: False Negative, False Positive, `unseen_vendor`) và diễn giải thuộc tính (Permutation Importance).
 
 ---
 
@@ -115,16 +114,16 @@ git push -u origin feat/q1-vendor-concentration
    - *"Tại sao lại xuất hiện 484 dòng khuyết đồng thời ở 7 cột phân loại? Nhóm xử lý thế nào và tại sao không drop?"*
    - *"Các khoản chi có giá trị âm phản ánh nghiệp vụ kế toán gì? Xử lý chúng như thế nào khi tính tổng ngân sách?"*
    - *"Phát hiện outlier bằng phương pháp nào? Outlier trong chi tiêu công có phải là lỗi dữ liệu không hay là hợp đồng hạ tầng hợp lệ?"*
-2. **Khâu Phân tích Câu hỏi Chuyên sâu (D1 – D6):**
-   - *"Yếu tố nhiễu (confounder) ở câu hỏi của bạn là gì? Nếu không kiểm soát quy mô ngân sách phòng ban thì kết luận bị thiên lệch ra sao?"*
+2. **Khâu Phân tích Câu hỏi Chuyên sâu (D2 – D6):**
+   - *"Yếu tố nhiễu (confounder) ở câu hỏi của bạn là gì? Nếu không kiểm soát quy mô ngân sách phòng ban hoặc nguồn quỹ thì kết luận bị thiên lệch ra sao?"*
    - *"Chỉ số HHI đo lường điều gì? Ngưỡng nào được coi là thị trường nhà thầu tập trung cao độ?"*
-   - *"Tại sao lại dùng Bootstrap Confidence Interval thay vì chỉ so sánh giá trị trung bình đơn thuần?"*
-3. **Khâu Machine Learning:**
-   - *"Tại sao lại chia tập Train/Test theo thời gian (Temporal Split) mà không dùng `train_test_split` ngẫu nhiên?"*
+   - *"Tại sao lại dùng Cluster Bootstrap Confidence Interval thay vì chỉ so sánh giá trị trung bình hoặc Bootstrap từng dòng đơn thuần?"*
+3. **Khâu Machine Learning (Q6):**
+   - *"Tại sao lại chia tập Train/Test theo thời gian (Strict Temporal Split) và dùng Date-based `TimeSeriesSplit` mà không dùng `train_test_split` ngẫu nhiên?"*
    - *"Làm thế nào để chứng minh mô hình không bị rò rỉ dữ liệu (Data Leakage) khi xử lý các nhãn nhà thầu mới xuất hiện?"*
-   - *"Mô hình dự đoán sai ở những danh mục chi tiêu nào nhiều nhất? Nguyên nhân nghiệp vụ là gì?"*
+   - *"Mô hình dự đoán sai nhiều nhất ở nhóm nhà cung cấp mới (`unseen_vendor`) hay ở những trường hợp nào? Nguyên nhân nghiệp vụ là gì?"*
 
 ### 6.2. Kế hoạch Mock Defense Nội bộ (3 ngày trước buổi báo cáo)
-- **Buổi 1 (Day T-3):** TV1 đóng vai Giảng viên chất vấn TV2 và TV3 về Tiền xử lý, EDA và các câu hỏi D1–D6.
-- **Buổi 2 (Day T-2):** TV2 & TV3 đóng vai Giảng viên chất vấn TV1 về Pipeline ML, Baseline, Metric và Data Leakage.
+- **Buổi 1 (Day T-3):** TV3 đóng vai Giảng viên chất vấn TV1 và TV2 về Q1–Q4 (các tiêu chí chiều sâu `D2–D6`, thống kê & kiểm định độ vững).
+- **Buổi 2 (Day T-2):** TV1 & TV2 đóng vai Giảng viên chất vấn TV3 về EDA, Q5 (`Unassigned`), và Pipeline ML Q6 (Baseline, Metric, Data Leakage, Error Analysis).
 - **Buổi 3 (Day T-1):** Tổng duyệt bài thuyết trình đúng 15 phút, tập trung kể câu chuyện dữ liệu (Data Storytelling).

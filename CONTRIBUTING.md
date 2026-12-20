@@ -21,9 +21,9 @@ Chào mừng các thành viên nhóm! Tài liệu này quy định chuẩn mực
 ### 2.1. Phân bổ 6 Câu hỏi Phân tích (2 câu/thành viên)
 | Thành viên | MSSV | Câu hỏi đảm nhiệm (Owner) | Tiêu chí chiều sâu | Phạm vi kỹ thuật & Notebook |
 | :--- | :---: | :--- | :---: | :--- |
-| **Nguyễn Minh Hiếu Nhân** | `24120399` | **Q1:** Mức độ tập trung nhà thầu (Pareto 80/20, HHI, Bootstrap CI, CLES)<br>**Q2:** Độ vững thứ hạng phòng ban (Trimmed Sum, Median & kiểm soát cỡ mẫu) | **D3, D5, D6**<br>**D4, D6** | • `notebooks/02_analysis_1.ipynb`<br>• Phân tích Pareto, chỉ số HHI, Mann-Whitney U, Bootstrap CI, CLES.<br>• Kiểm định độ vững thứ hạng (cắt Top `1%`, trung vị, lọc `n >= 100`) & Bump Chart. |
+| **Nguyễn Minh Hiếu Nhân** | `24120399` | **Q1:** Mức độ tập trung nhà thầu (Pareto 80/20, HHI, Bootstrap CI, CLES)<br>**Q2:** Độ vững thứ hạng phòng ban (Trimmed Sum, Median & kiểm soát cỡ mẫu) | **D3, D5, D6**<br>**D4, D6** | • `notebooks/02_analysis_1.ipynb`<br>• Phân tích Pareto, chỉ số HHI, Cluster Bootstrap CI, CLES.<br>• Kiểm định độ vững thứ hạng (cắt Top `1%`, trung vị, lọc `n >= 100`) & Bump Chart. |
 | **Dương Phan Minh Trí** | `24120470` | **Q3:** Nhịp điệu giải ngân `5` ngày cuối tháng & kiểm soát phòng ban<br>**Q4:** Cơ cấu Hạ tầng vs An sinh qua lăng kính `General Fund` và `Other Funds` | **D2–D6**<br>**D3–D6** | • `notebooks/02_analysis_2.ipynb`, `src/act2_utils.py`, `tests/test_act2_utils.py`<br>• Kiểm định đa kịch bản độ vững, Bootstrap CI phân tầng theo `13` phòng ban.<br>• Phân rã nguồn quỹ, kiểm định nhạy cảm `2` khối / `3` khối & hoán đổi `Parks`. |
-| **Trương Huệ Trí** | `24120472` | **EDA:** Thu thập & khám phá toàn sổ cái<br>**Q5:** Kiểm toán `484` dòng khuyết phòng ban (`Unassigned`)<br>**Q6:** Bài toán ML dự đoán hóa đơn giá trị lớn (`>= $10,000`) | **EDA**<br>**D2, D3, D5**<br>**ML** | • `notebooks/01_collection_exploration.ipynb`, `02_analysis_3.ipynb`, `03_ml_question.ipynb`<br>• Kiểm toán cơ chế thiếu đồng thời `7` cột ERP & định lượng sai lệch `dropna()`.<br>• Pipeline `scikit-learn`, `Temporal Split` (`cutoff 2025-10-05`), `TimeSeriesSplit` CV, `Macro F1` / `F1` lớp `1`, Error Analysis & Permutation Importance. |
+| **Trương Huệ Trí** | `24120472` | **EDA:** Thu thập & khám phá toàn sổ cái<br>**Q5:** Kiểm toán `484` dòng khuyết phòng ban (`Unassigned`)<br>**Q6:** Bài toán ML dự báo dòng giao dịch giá trị lớn (`>= $10,000`) | **EDA**<br>**D2, D3, D5**<br>**ML** | • `notebooks/01_collection_exploration.ipynb`, `02_analysis_3.ipynb`, `03_ml_question.ipynb`<br>• Kiểm toán cơ chế thiếu đồng thời `7` cột ERP & định lượng sai lệch `dropna()`.<br>• Pipeline `scikit-learn`, `Temporal Split` (`cutoff 2025-10-05`), `TimeSeriesSplit` CV, `Macro F1` / `F1` lớp `1`, Error Analysis & Permutation Importance. |
 
 ### 2.2. Ma trận Trách nhiệm theo 5 Pha Dự án
 | Pha thực hiện | TV1 (Nguyễn Minh Hiếu Nhân) | TV2 (Dương Phan Minh Trí) | TV3 (Trương Huệ Trí) |
@@ -84,11 +84,11 @@ git push -u origin feat/q1-vendor-concentration
 | **TV3** | **TV1** | Kiểm tra cấu trúc code: Đã vector hóa chưa? Có phụ thuộc biến toàn cục (global state) giữa các ô không? |
 
 ### Checklist 5 Tiêu chuẩn Khi Duyệt PR:
-- [ ] **Reproducibility:** Chạy `Restart & Run All` thành công 100%, không phát sinh lỗi đường dẫn tuyệt đối (bắt buộc dùng đường dẫn tương đối từ gốc project).
-- [ ] **No Data Leakage:** Trong bài toán ML, các bước `fit` của Scaler/Encoder nằm hoàn toàn trong tập Train hoặc bọc trong `Pipeline`. Phân chia tập dữ liệu bằng Temporal Split.
-- [ ] **Vectorization Check:** Không dùng vòng lặp `for row in df.iterrows()`. Mọi phép tính toán cột đều dùng Pandas/NumPy vectorization.
-- [ ] **Chart Polish:** Biểu đồ rõ ràng, đầy đủ nhãn trục, đơn vị tính, tiêu đề và chú giải. Nhận xét markdown nêu số liệu định lượng cụ thể.
-- [ ] **Q&A Comprehension:** Người review đã đọc hiểu toàn bộ phân tích và sẵn sàng trả lời thay tác giả nếu được hỏi.
+- [x] **Reproducibility:** Chạy `Restart & Run All` thành công 100%, không phát sinh lỗi đường dẫn tuyệt đối (bắt buộc dùng đường dẫn tương đối từ gốc project).
+- [x] **No Data Leakage:** Trong bài toán ML, các bước `fit` của Scaler/Encoder nằm hoàn toàn trong tập Train hoặc bọc trong `Pipeline`. Phân chia tập dữ liệu bằng Temporal Split.
+- [x] **Vectorization Check:** Không dùng vòng lặp `for row in df.iterrows()`. Mọi phép tính toán cột đều dùng Pandas/NumPy vectorization.
+- [x] **Chart Polish:** Biểu đồ rõ ràng, đầy đủ nhãn trục, đơn vị tính, tiêu đề và chú giải. Nhận xét markdown nêu số liệu định lượng cụ thể.
+- [x] **Q&A Comprehension:** Người review đã đọc hiểu toàn bộ phân tích và sẵn sàng trả lời thay tác giả nếu được hỏi.
 
 ---
 
@@ -126,4 +126,4 @@ git push -u origin feat/q1-vendor-concentration
 ### 6.2. Kế hoạch Mock Defense Nội bộ (3 ngày trước buổi báo cáo)
 - **Buổi 1 (Day T-3):** TV3 đóng vai Giảng viên chất vấn TV1 và TV2 về Q1–Q4 (các tiêu chí chiều sâu `D2–D6`, thống kê & kiểm định độ vững).
 - **Buổi 2 (Day T-2):** TV1 & TV2 đóng vai Giảng viên chất vấn TV3 về EDA, Q5 (`Unassigned`), và Pipeline ML Q6 (Baseline, Metric, Data Leakage, Error Analysis).
-- **Buổi 3 (Day T-1):** Tổng duyệt bài thuyết trình đúng 15 phút, tập trung kể câu chuyện dữ liệu (Data Storytelling).
+- **Buổi 3 (Day T-1):** Tổng duyệt bài thuyết trình đúng 10 phút, tập trung kể câu chuyện dữ liệu (Data Storytelling).

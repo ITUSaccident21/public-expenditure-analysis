@@ -20,9 +20,7 @@ from act2_utils import (
     cluster_bootstrap_fund_gap,
     cluster_bootstrap_spend_share,
     classify_sector,
-    cles,
-    INFRA_DEPTS_PRIMARY,
-    SOCIAL_DEPTS_PRIMARY
+    cles
 )
 
 
